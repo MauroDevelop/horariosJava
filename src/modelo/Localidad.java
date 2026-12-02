@@ -2,15 +2,15 @@ package modelo;
 
 import java.util.Objects;
 
-public class Parada {
+public class Localidad {
     private int id;
     private String nombre;
 
-    public Parada(String nombre, int id) {
+    public Localidad(String nombre, int id) {
         this.nombre = nombre;
         this.id = id;
     }
-    public Parada(String nombre) {
+    public Localidad(String nombre) {
         this.nombre = nombre;
     }
 
@@ -39,8 +39,8 @@ public class Parada {
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        Parada parada = (Parada) o;
-        return id == parada.id && Objects.equals(nombre, parada.nombre);
+        Localidad localidad = (Localidad) o;
+        return id == localidad.id && Objects.equals(nombre, localidad.nombre);
     }
 
     @Override

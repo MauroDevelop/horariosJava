@@ -9,7 +9,7 @@ public abstract class Servicio {
     private Recorrido recorrido;
     private TipoDia tipoDia;
     private String observaciones;
-    private List<PasoHorario> paradasHorarios;
+    private List<HoraParada> paradasHorarios;
 
     public Servicio() {
         this.paradasHorarios = new ArrayList<>();
@@ -25,16 +25,16 @@ public abstract class Servicio {
 
     public abstract String getIdentificador();
 
-    public void agregarPaso(PasoHorario paso) {
+    public void agregarPaso(HoraParada paso) {
         this.paradasHorarios.add(paso);
     }
 
-    public LocalTime getHoraEnParada(Parada paradaBuscada) {
-        if (paradaBuscada == null) {
+    public LocalTime getHoraEnParada(Localidad localidadBuscada) {
+        if (localidadBuscada == null) {
             return null;
         }
-        for (PasoHorario paso : this.paradasHorarios) {
-            if (paradaBuscada.equals(paso.getParada())) {
+        for (HoraParada paso : this.paradasHorarios) {
+            if (localidadBuscada.equals(paso.getParada())) {
                 return paso.getHora();
             }
         }
@@ -73,11 +73,11 @@ public abstract class Servicio {
         this.observaciones = observaciones;
     }
 
-    public List<PasoHorario> getParadasHorarios() {
+    public List<HoraParada> getParadasHorarios() {
         return paradasHorarios;
     }
 
-    public void setParadasHorarios(List<PasoHorario> paradasHorarios) {
+    public void setParadasHorarios(List<HoraParada> paradasHorarios) {
         this.paradasHorarios = paradasHorarios;
     }
 }

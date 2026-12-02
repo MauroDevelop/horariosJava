@@ -6,21 +6,21 @@ public class Recorrido {
     private int id;
     private String nombre;
     private TipoRuta tipoRuta;
-    private List<Parada> paradas;
+    private List<Localidad> localidads;
 
-    public Recorrido(int id, String nombre, TipoRuta tipoRuta, List<Parada> paradas) {
+    public Recorrido(int id, String nombre, TipoRuta tipoRuta, List<Localidad> localidads) {
         this.id = id;
         this.nombre = nombre;
         this.tipoRuta = tipoRuta;
-        this.paradas = paradas;
+        this.localidads = localidads;
     }
 
-    public void agregarParada(Parada parada){
-        this.paradas.add(parada);
+    public void agregarParada(Localidad localidad){
+        this.localidads.add(localidad);
     }
 
-    public int getOrdenParada(Parada parada){
-        return paradas.indexOf(parada);
+    public int getOrdenParada(Localidad localidad){
+        return this.localidads.indexOf(localidad);
     }
 
     public int getId() {
@@ -47,11 +47,11 @@ public class Recorrido {
         this.tipoRuta = tipoRuta;
     }
 
-    public List<Parada> getParadas() {
-        return paradas;
+    public List<Localidad> getParadas() {
+        return localidads;
     }
 
-    public void setParadas(List<Parada> paradas) {
-        this.paradas = paradas;
+    public void setParadas(List<Localidad> localidads) {
+        this.localidads = localidads;
     }
 }
