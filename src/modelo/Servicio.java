@@ -25,17 +25,17 @@ public abstract class Servicio {
 
     public abstract String getIdentificador();
 
-    public void agregarPaso(HoraParada paso) {
-        this.paradasHorarios.add(paso);
+    public void agregarParada(HoraParada horaParada) {
+        this.paradasHorarios.add(horaParada);
     }
 
     public LocalTime getHoraEnParada(Localidad localidadBuscada) {
         if (localidadBuscada == null) {
             return null;
         }
-        for (HoraParada paso : this.paradasHorarios) {
-            if (localidadBuscada.equals(paso.getParada())) {
-                return paso.getHora();
+        for (HoraParada horaParada : this.paradasHorarios) {
+            if (localidadBuscada.equals(horaParada.getParada())) {
+                return horaParada.getHora();
             }
         }
         return null;

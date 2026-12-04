@@ -38,9 +38,11 @@ public class Localidad {
 
     @Override
     public boolean equals(Object o) {
+        // comprueba si "o" es null o si "o" es la misma instacia en memoria de la clase
         if (o == null || getClass() != o.getClass()) return false;
+        // Castea el objeto a Localidad
         Localidad localidad = (Localidad) o;
-        return id == localidad.id && Objects.equals(nombre, localidad.nombre);
+        return this.id == localidad.id && Objects.equals(this.nombre, localidad.nombre);
     }
 
     @Override
